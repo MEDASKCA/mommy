@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day, Mom</title>
+  <meta name="description" content="A warm animated Mother's Day greeting." />
+  <style>
+    :root {
+      --blush: #fff0f6;
+      --champagne: #fff7df;
+      --rose: #e83f78;
+      --rose-deep: #9b2452;
+      --gold: #d9a441;
+      --gold-soft: #ffe7a8;
+      --leaf: #5f9f73;
+      --ink: #4b1833;
+      --glass: rgba(255, 255, 255, 0.64);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 196, 218, 0.75) 0 12%, transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(255, 232, 164, 0.75) 0 13%, transparent 30%),
+        radial-gradient(circle at 72% 82%, rgba(255, 154, 193, 0.35) 0 16%, transparent 36%),
+        linear-gradient(135deg, #fff9ed 0%, #fff0f7 42%, #ffe5ee 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+
+    .orb {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .orb.one { left: -70px; bottom: 8%; background: #ff9fbe; }
+    .orb.two { right: -80px; top: 10%; background: #ffe28a; animation-delay: -4s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(34px, -28px, 0) scale(1.08); }
+    }
+
+    .petal {
+      position: fixed;
+      top: -12vh;
+      width: 16px;
+      height: 24px;
+      background: linear-gradient(145deg, #ff80ad, #ffd3df);
+      border-radius: 80% 20% 80% 20%;
+      opacity: 0.78;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal:nth-of-type(1) { left: 5%; animation-duration: 11s; animation-delay: 0s; }
+    .petal:nth-of-type(2) { left: 14%; animation-duration: 15s; animation-delay: 2s; }
+    .petal:nth-of-type(3) { left: 26%; animation-duration: 10s; animation-delay: 1s; }
+    .petal:nth-of-type(4) { left: 39%; animation-duration: 14s; animation-delay: 3s; }
+    .petal:nth-of-type(5) { left: 51%; animation-duration: 12s; animation-delay: 1.5s; }
+    .petal:nth-of-type(6) { left: 64%; animation-duration: 16s; animation-delay: 0.5s; }
+    .petal:nth-of-type(7) { left: 76%; animation-duration: 11s; animation-delay: 2.5s; }
+    .petal:nth-of-type(8) { left: 88%; animation-duration: 13s; animation-delay: 4s; }
+    .petal:nth-of-type(9) { left: 96%; animation-duration: 17s; animation-delay: 1.8s; }
+
+    @keyframes fall {
+      0% { transform: translateY(-12vh) translateX(0) rotate(0deg); }
+      45% { transform: translateY(50vh) translateX(72px) rotate(170deg); }
+      100% { transform: translateY(116vh) translateX(-46px) rotate(360deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 42px 18px;
+    }
+
+    .card {
+      width: min(1120px, 96vw);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 0;
+      overflow: hidden;
+      border-radius: 42px;
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow:
+        0 34px 110px rgba(143, 39, 80, 0.23),
+        inset 0 1px 0 rgba(255,255,255,0.88);
+      backdrop-filter: blur(18px);
+      animation: reveal 1s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .photo-panel {
+      position: relative;
+      min-height: 680px;
+      padding: 30px;
+      display: flex;
+      align-items: stretch;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.56), rgba(255,233,242,0.32)),
+        radial-gradient(circle at 50% 0%, rgba(255,232,168,0.7), transparent 42%);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 34px;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,226,237,0.88));
+      box-shadow: 0 26px 55px rgba(123, 35, 75, 0.24);
+      transform: rotate(-1.4deg);
+      animation: photoFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes photoFloat {
+      0%, 100% { transform: rotate(-1.4deg) translateY(0); }
+      50% { transform: rotate(-0.5deg) translateY(-10px); }
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 36px;
+      padding: 2px;
+      background: linear-gradient(135deg, #ffffff, var(--gold-soft), #ff8db7, #ffffff);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(255,245,249,0.95), rgba(255,250,232,0.95));
+      border-radius: 26px;
+      display: block;
+      filter: saturate(1.08) contrast(1.03) brightness(1.02);
+    }
+
+    .ribbon {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 15px 18px;
+      border-radius: 999px;
+      color: #6c2242;
+      background: rgba(255,255,255,0.76);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(88, 22, 54, 0.15);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .content {
+      position: relative;
+      padding: clamp(36px, 6vw, 74px);
+      padding-bottom: clamp(210px, 22vw, 300px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin-bottom: 18px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.58);
+      color: var(--rose-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8);
+    }
+
+    .eyebrow span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--rose-deep);
+      text-wrap: balance;
+      overflow-wrap: normal;
+    }
+
+    h1 .soft {
+      display: block;
+      margin-top: 0.12em;
+      color: var(--rose);
+      font-style: italic;
+      text-shadow: 0 10px 35px rgba(232, 63, 120, 0.22);
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 24px 0 28px;
+      font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+      line-height: 1.82;
+      color: #6f2a4a;
+      overflow-wrap: break-word;
+    }
+
+    .message {
+      position: relative;
+      z-index: 3;
+      max-width: 650px;
+      padding: 34px 28px 28px 32px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,246,221,0.68));
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.84),
+        0 18px 45px rgba(137, 42, 80, 0.12);
+      color: #5a1f3c;
+      font-size: 1.02rem;
+      line-height: 1.9;
+      overflow-wrap: break-word;
+    }
+
+    .message::before {
+      content: "“";
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      font-family: Georgia, serif;
+      font-size: 3.6rem;
+      color: rgba(232, 63, 120, 0.22);
+    }
+
+    .message::after {
+      content: "”";
+      position: absolute;
+      right: 16px;
+      bottom: -26px;
+      font-family: Georgia, serif;
+      font-size: 3.8rem;
+      line-height: 1;
+      color: rgba(232, 63, 120, 0.18);
+      pointer-events: none;
+    }
+
+    .love-line {
+      max-width: 100%;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.76), rgba(255,229,239,0.82));
+      color: var(--rose-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.08rem, 1.8vw, 1.34rem);
+      font-style: italic;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(232, 63, 120, 0.14), inset 0 0 0 1px rgba(255,255,255,0.8);
+      animation: loveGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes loveGlow {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(232,63,120,0.2)); }
+      50% { transform: translateY(-3px); filter: drop-shadow(0 0 16px rgba(232,63,120,0.36)); }
+    }
+
+    .heart {
+      display: inline-block;
+      color: var(--rose);
+      animation: beat 1.25s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      45% { transform: scale(0.96); }
+      65% { transform: scale(1.12); }
+    }
+    .bouquet {
+      position: absolute;
+      right: clamp(28px, 4vw, 52px);
+      bottom: clamp(18px, 3vw, 34px);
+      width: clamp(160px, 21vw, 250px);
+      height: clamp(160px, 21vw, 250px);
+      opacity: 0.92;
+      pointer-events: none;
+      filter: drop-shadow(0 24px 32px rgba(111, 42, 74, 0.18));
+      z-index: 1;
+      animation: bouquetFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes bouquetFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(0.8deg); }
+    }
+
+    .bouquet svg {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: block;
+    }
+
+    .rose-head {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: roseGlow 4.8s ease-in-out infinite;
+    }
+
+    .rose-head.two { animation-delay: 0.8s; }
+    .rose-head.three { animation-delay: 1.4s; }
+
+    @keyframes roseGlow {
+      0%, 100% { filter: saturate(1) brightness(1); }
+      50% { filter: saturate(1.12) brightness(1.04); }
+    }
+
+    .leaf {
+      transform-origin: bottom center;
+      animation: leafSway 5.2s ease-in-out infinite;
+    }
+
+    .leaf.alt { animation-delay: 1.1s; }
+
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .stem-line {
+      stroke-linecap: round;
+    }
+
+    @keyframes stemSway {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.05); }
+    }
+
+    .sparkle {
+      z-index: 0;
+      pointer-events: none;
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff2a2;
+      box-shadow: 0 0 18px #ffd75e;
+      animation: twinkle 1.9s ease-in-out infinite;
+    }
+
+    .sparkle.one { left: 7%; top: 10%; }
+    .sparkle.two { right: 10%; top: 13%; animation-delay: 0.55s; }
+    .sparkle.three { left: 46%; bottom: 7%; animation-delay: 1s; }
+    .sparkle.four { right: 28%; bottom: 8%; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.45); opacity: 0.35; }
+      50% { transform: scale(1.55); opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .page { padding: 18px 12px; align-items: start; }
+      .card { width: min(100%, 620px); grid-template-columns: 1fr; border-radius: 30px; }
+      .photo-panel { min-height: auto; padding: 16px; }
+      .photo-frame { border-radius: 26px; padding: 8px; transform: none; animation: none; }
+      .photo-frame img { min-height: auto; height: min(68vh, 520px); object-fit: contain; border-radius: 20px; }
+      .ribbon { left: 18px; right: 18px; bottom: 18px; padding: 12px 14px; font-size: 0.68rem; letter-spacing: 0.06em; }
+      .content {
+        padding: 30px 22px 190px;
+        text-align: center;
+        align-items: center;
+        overflow: hidden;
+      }
+      .eyebrow { font-size: 0.72rem; margin-bottom: 14px; }
+      h1 { font-size: clamp(2.55rem, 12vw, 4.2rem); line-height: 1.1; letter-spacing: -0.005em; }
+      h1 .soft { margin-top: 0.06em; }
+      .subtitle { margin: 18px 0 20px; font-size: 1rem; line-height: 1.7; }
+      .message { text-align: left; font-size: 0.96rem; line-height: 1.75; padding: 30px 22px 26px; border-radius: 24px; }
+      .message::before { top: -6px; left: 10px; font-size: 3rem; }
+      .message::after { right: 14px; bottom: -20px; font-size: 3rem; }
+      .love-line { width: 100%; border-radius: 22px; padding: 11px 12px; gap: 7px; }
+      .bouquet {
+        opacity: 0.78;
+        right: 24px;
+        bottom: 16px;
+        width: 150px;
+        height: 150px;
+      }
+      .sparkle.three, .sparkle.four { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 10px; }
+      .card { border-radius: 24px; }
+      .photo-panel { padding: 10px; }
+      .photo-frame { border-radius: 22px; padding: 7px; }
+      .photo-frame img { border-radius: 17px; height: min(56vh, 410px); object-fit: contain; }
+      .ribbon { left: 14px; right: 14px; bottom: 14px; padding: 10px 12px; font-size: 0.6rem; }
+      .content { padding: 26px 16px 168px; }
+      .eyebrow { font-size: 0.66rem; padding: 8px 11px; letter-spacing: 0.08em; }
+      h1 { font-size: clamp(2.25rem, 13vw, 3.55rem); line-height: 1.12; }
+      .subtitle { margin-top: 16px; font-size: 0.96rem; line-height: 1.62; }
+      .message { padding: 28px 18px 24px; font-size: 0.92rem; line-height: 1.68; border-radius: 22px; }
+      .love-line { font-size: 1rem; line-height: 1.35; }
+      .bouquet {
+        right: 18px;
+        bottom: 14px;
+        width: 126px;
+        height: 126px;
+        opacity: 0.72;
+      }
+      .petal { width: 11px; height: 17px; opacity: 0.55; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+
+  <main class="page">
+    <section class="card" aria-label="Premium Mother's Day greeting card">
+      <div class="photo-panel">
+        <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/MEDASKCA/mommy/main/e18e12f7-875f-40b9-ac29-120bbb9693ba.jpg" alt="A cherished photo with Mom" />
+          <div class="ribbon">Forever grateful for you, Mom</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <span class="sparkle one"></span>
+        <span class="sparkle two"></span>
+        <span class="sparkle three"></span>
+        <span class="sparkle four"></span>
+
+        <div class="eyebrow"><span></span> Mother’s Day 2026</div>
+        <h1>Happy <span class="soft">Mother’s Day</span></h1>
+
+        <p class="subtitle">
+          To my beautiful mom, your love is the softest place to land, the brightest light in the room, and the quiet strength behind so many of my happiest memories.
+        </p>
+
+        <div class="message">
+          Mom, thank you for every sacrifice, every prayer, every hug, and every moment you made me feel safe and loved. You have given me warmth, courage, and a kind of love that stays with me wherever I go.
+          <br /><br />
+          Today is for celebrating you, your heart, your smile, your grace, and everything wonderful that makes you my mom. I love you more than words can ever fully say. <span class="heart">♥</span>
+          <br /><br />
+          <span class="love-line"><span class="heart">♥</span> I love you so much <span class="heart">♥</span></span>
+        </div>
+
+        <div class="bouquet" aria-hidden="true">
+          <svg viewBox="0 0 240 240" role="img">
+            <ellipse cx="132" cy="223" rx="62" ry="14" fill="rgba(111,42,74,0.12)" />
+            <path d="M96 188 Q120 214 145 188 L157 228 Q121 238 84 228 Z" fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.7)" stroke-width="2" />
+            <path d="M102 192 Q121 208 139 192" fill="none" stroke="rgba(214,164,65,0.45)" stroke-width="2" />
+            <defs>
+              <radialGradient id="rosePink" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff1f6" />
+                <stop offset="38%" stop-color="#ff8eb5" />
+                <stop offset="100%" stop-color="#c72f68" />
+              </radialGradient>
+              <radialGradient id="roseCream" cx="40%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#fff8dc" />
+                <stop offset="45%" stop-color="#ffd36f" />
+                <stop offset="100%" stop-color="#df7e45" />
+              </radialGradient>
+              <radialGradient id="roseMauve" cx="42%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#fff0ff" />
+                <stop offset="44%" stop-color="#d9a4ff" />
+                <stop offset="100%" stop-color="#ad4f8d" />
+              </radialGradient>
+              <linearGradient id="stemGrad" x1="0" x2="1">
+                <stop offset="0%" stop-color="#477a4d" />
+                <stop offset="100%" stop-color="#77ad6f" />
+              </linearGradient>
+              <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8fcf86" />
+                <stop offset="55%" stop-color="#4f945d" />
+                <stop offset="100%" stop-color="#2f6f46" />
+              </linearGradient>
+            </defs>
+
+            <path class="stem-line" d="M113 214 C103 168, 88 122, 66 75" stroke="url(#stemGrad)" stroke-width="7" fill="none" />
+            <path d="M108 213 C109 203, 111 195, 113 188" stroke="rgba(58,93,61,0.5)" stroke-width="8" stroke-linecap="round" />
+            <path class="stem-line" d="M121 216 C122 162, 127 111, 132 57" stroke="url(#stemGrad)" stroke-width="7" fill="none" />
+            <path d="M121 214 C122 203, 123 194, 124 188" stroke="rgba(58,93,61,0.5)" stroke-width="8" stroke-linecap="round" />
+            <path class="stem-line" d="M130 215 C142 166, 166 128, 184 92" stroke="url(#stemGrad)" stroke-width="7" fill="none" />
+            <path d="M134 214 C138 203, 142 195, 145 188" stroke="rgba(58,93,61,0.5)" stroke-width="8" stroke-linecap="round" />
+
+            <path class="leaf" d="M102 160 C74 133, 52 146, 42 172 C68 178, 89 174, 102 160Z" fill="url(#leafGrad)" />
+            <path class="leaf alt" d="M132 156 C164 130, 190 140, 203 166 C176 177, 151 173, 132 156Z" fill="url(#leafGrad)" />
+            <path class="leaf" d="M115 190 C87 176, 64 190, 54 215 C83 219, 105 210, 115 190Z" fill="url(#leafGrad)" />
+            <path class="leaf alt" d="M133 187 C163 170, 190 182, 204 207 C176 216, 150 209, 133 187Z" fill="url(#leafGrad)" />
+
+            <g class="rose-head" transform="translate(66 75)">
+              <circle cx="0" cy="0" r="7" fill="#3f7d55" />
+              <ellipse cx="0" cy="-20" rx="18" ry="29" fill="url(#rosePink)" transform="rotate(-10)" />
+              <ellipse cx="21" cy="-7" rx="18" ry="31" fill="url(#rosePink)" transform="rotate(46)" />
+              <ellipse cx="17" cy="18" rx="17" ry="29" fill="url(#rosePink)" transform="rotate(105)" />
+              <ellipse cx="-12" cy="21" rx="18" ry="31" fill="url(#rosePink)" transform="rotate(165)" />
+              <ellipse cx="-25" cy="-5" rx="17" ry="29" fill="url(#rosePink)" transform="rotate(232)" />
+              <path d="M-17 -4 C-12 -24, 15 -26, 20 -4 C11 -13, -5 -13, -17 -4Z" fill="#ffd4e3" opacity="0.88" />
+              <path d="M-20 10 C-8 -3, 10 -4, 24 10 C12 6, -4 7, -20 10Z" fill="#de4a7b" opacity="0.62" />
+              <circle cx="0" cy="2" r="12" fill="#f06f9d" />
+              <path d="M-8 3 C-1 -7, 11 -5, 10 5 C5 1, -1 1, -8 3Z" fill="#fff2f7" opacity="0.72" />
+            </g>
+
+            <g class="rose-head two" transform="translate(132 57) scale(1.08)">
+              <circle cx="0" cy="0" r="7" fill="#3f7d55" />
+              <ellipse cx="0" cy="-20" rx="18" ry="29" fill="url(#roseCream)" transform="rotate(0)" />
+              <ellipse cx="22" cy="-5" rx="18" ry="31" fill="url(#roseCream)" transform="rotate(55)" />
+              <ellipse cx="14" cy="20" rx="17" ry="29" fill="url(#roseCream)" transform="rotate(118)" />
+              <ellipse cx="-14" cy="19" rx="18" ry="31" fill="url(#roseCream)" transform="rotate(178)" />
+              <ellipse cx="-24" cy="-6" rx="17" ry="29" fill="url(#roseCream)" transform="rotate(238)" />
+              <path d="M-18 -3 C-10 -24, 17 -24, 21 -3 C11 -12, -5 -13, -18 -3Z" fill="#fff5c9" opacity="0.9" />
+              <path d="M-21 11 C-8 -3, 11 -4, 25 10 C12 6, -5 8, -21 11Z" fill="#d98247" opacity="0.58" />
+              <circle cx="0" cy="2" r="12" fill="#efaa4e" />
+              <path d="M-8 3 C-1 -7, 11 -5, 10 5 C5 1, -1 1, -8 3Z" fill="#fff9dc" opacity="0.78" />
+            </g>
+
+            <g class="rose-head three" transform="translate(164 94) scale(0.84)">
+              <circle cx="0" cy="0" r="7" fill="#3f7d55" />
+              <ellipse cx="0" cy="-20" rx="18" ry="29" fill="url(#roseMauve)" transform="rotate(8)" />
+              <ellipse cx="22" cy="-6" rx="18" ry="31" fill="url(#roseMauve)" transform="rotate(56)" />
+              <ellipse cx="15" cy="19" rx="17" ry="29" fill="url(#roseMauve)" transform="rotate(116)" />
+              <ellipse cx="-13" cy="20" rx="18" ry="31" fill="url(#roseMauve)" transform="rotate(178)" />
+              <ellipse cx="-24" cy="-5" rx="17" ry="29" fill="url(#roseMauve)" transform="rotate(235)" />
+              <path d="M-18 -3 C-10 -23, 17 -24, 21 -3 C10 -12, -5 -12, -18 -3Z" fill="#f2ddff" opacity="0.86" />
+              <path d="M-21 11 C-8 -3, 11 -4, 25 10 C12 6, -5 8, -21 11Z" fill="#a64f8a" opacity="0.56" />
+              <circle cx="0" cy="2" r="12" fill="#c672b0" />
+              <path d="M-8 3 C-1 -7, 11 -5, 10 5 C5 1, -1 1, -8 3Z" fill="#fff1ff" opacity="0.7" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
